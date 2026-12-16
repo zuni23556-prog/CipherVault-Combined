@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A five-algorithm classical cryptography learning project.">
+  <title>CipherVault | Multi-Algorithm Encryption</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="brand">Cipher<span>Vault</span></div><nav><a href="#home">Home</a><a href="#workspace">Encrypt / Decrypt</a><a href="#algorithms">Algorithms</a><a href="#team">Our Team</a><a href="#references">References</a></nav></header>
+<main>
+<section class="hero" id="home"><p class="eyebrow">INFORMATION SECURITY · GROUP PROJECT</p><h1>One workspace.<br><span>Five cipher algorithms.</span></h1><p>Choose an algorithm, select encryption or decryption, provide its key, and process your message.</p><a class="hero-button" href="#workspace">Start encrypting</a></section>
+<section class="panel" id="workspace"><div class="section-head"><p class="eyebrow">CRYPTOGRAPHY WORKSPACE</p><h2>Message Processor</h2><p>Choose your cipher and operation below.</p></div>
+<div class="grid two"><label>Algorithm<select id="algorithm"><option value="caesar">Caesar Cipher</option><option value="playfair">Playfair Cipher</option><option value="hill">Hill Cipher</option><option value="railfence">Rail Fence Cipher</option><option value="otp">One-Time Pad</option></select></label>
+<label>Operation<select id="operation"><option value="encrypt">Encrypt</option><option value="decrypt">Decrypt</option></select></label></div>
+<div class="key-info" id="keyInfo">Key: enter a whole-number shift from 0 to 25.</div>
+<label id="keyLabel" for="keyInput">Shift key</label><input id="keyInput" type="text" placeholder="Example: 3" autocomplete="off">
+<label for="messageInput" id="messageLabel">Plaintext</label><textarea id="messageInput" rows="6" placeholder="Enter the message you want to encrypt..."></textarea>
+<div class="actions"><button id="processButton" class="primary">Encrypt message</button><button id="clearButton" class="secondary">Clear</button></div>
+<div class="result-wrap"><div class="result-title"><h3 id="resultLabel">Result</h3><button id="copyResult" class="secondary small">Copy result</button></div><textarea id="resultOutput" rows="5" readonly placeholder="Your result will appear here..."></textarea></div>
+<div id="generatedKeyWrap" class="result-wrap hidden"><div class="result-title"><h3>Generated secret key (save it!)</h3><button id="copyKey" class="secondary small">Copy key</button></div><textarea id="generatedKey" rows="3" readonly></textarea></div>
+<p class="notice" id="notice" role="status" aria-live="polite"></p>
+</section>
+<section class="panel info-panel" id="algorithms"><p class="eyebrow">AVAILABLE METHODS</p><h2>Five algorithms</h2><div class="cards">
+<article><h3>01 · Caesar Cipher</h3><p>Shifts English letters by a numeric key. Keeps spaces, punctuation, and letter case.</p><small>Key: shift 0–25</small></article>
+<article><h3>02 · Playfair Cipher</h3><p>Encrypts pairs of letters using a 5 × 5 keyword matrix. I and J share one cell.</p><small>Key: keyword</small></article>
+<article><h3>03 · Hill Cipher</h3><p>Uses matrix multiplication modulo 26 with a 3 × 3 invertible key matrix.</p><small>Key: 9 letters (A–Z)</small></article>
+<article><h3>04 · Rail Fence Cipher</h3><p>Rearranges message characters in a zigzag pattern across a chosen number of rails.</p><small>Key: number of rails</small></article>
+<article><h3>05 · One-Time Pad</h3><p>Applies byte-wise XOR with a cryptographically generated random key.</p><small>Key: generated on encryption; required for decryption</small></article>
+</div></section>
+
+<section class="panel info-panel team-panel" id="team">
+  <p class="eyebrow">THE PEOPLE BEHIND CIPHERVAULT</p>
+  <h2>Meet Our Team</h2>
+  <p class="team-intro">A five-member Software Engineering group at the University of Gujrat, working together on an Information Security project.</p>
+  <div class="team-grid">
+    <article class="member-card"><img src="assets/zunair-ul-hassan.webp" alt="Zunair Ul Hassan" loading="lazy"><div class="member-info"><span class="member-number">MEMBER 01</span><h3>Zunair Ul Hassan</h3><p class="roll">25011598-059</p><span class="algorithm-tag">One-Time Pad</span><p class="contribution">Project contribution: One-Time Pad encryption and decryption.</p></div></article>
+    <article class="member-card"><img src="assets/ahmad-siraj.webp" alt="Ahmad Siraj" loading="lazy"><div class="member-info"><span class="member-number">MEMBER 02</span><h3>Ahmad Siraj</h3><p class="roll">25011598-057</p><span class="algorithm-tag">Caesar Cipher</span><p class="contribution">Project contribution: Caesar Cipher encryption and decryption.</p></div></article>
+    <article class="member-card"><img src="assets/muhammad-waleed.webp" alt="Muhammad Waleed" loading="lazy"><div class="member-info"><span class="member-number">MEMBER 03</span><h3>Muhammad Waleed</h3><p class="roll">25011598-025</p><span class="algorithm-tag">Hill Cipher</span><p class="contribution">Project contribution: Hill Cipher encryption and decryption.</p></div></article>
+    <article class="member-card"><img src="assets/laraib-gull.webp" alt="Laraib Gull" loading="lazy"><div class="member-info"><span class="member-number">MEMBER 04</span><h3>Laraib Gull</h3><p class="roll">25011598-023</p><span class="algorithm-tag">Playfair Cipher</span><p class="contribution">Project contribution: Playfair Cipher encryption and decryption.</p></div></article>
+    <article class="member-card"><img src="assets/alisha-tahir.webp" alt="Alisha Tahir" loading="lazy"><div class="member-info"><span class="member-number">MEMBER 05</span><h3>Alisha Tahir</h3><p class="roll">25011598-011</p><span class="algorithm-tag">Rail Fence Cipher</span><p class="contribution">Project contribution: Rail Fence Cipher encryption and decryption.</p></div></article>
+  </div>
+  <div class="university-details"><strong>University of Gujrat</strong><span>Department of Software Engineering (SE)</span><span>Course: Information Security</span></div>
+</section>
+
+<section class="panel info-panel" id="references"><p class="eyebrow">CREDITS & SOURCES</p><h2>Algorithm references</h2><ul class="refs"><li>Caesar Cipher implementation approach: <a href="https://www.geeksforgeeks.org/ethical-hacking/caesar-cipher-in-cryptography/" target="_blank" rel="noopener">GeeksforGeeks — Caesar Cipher</a>.</li><li>Hill Cipher core approach: <a href="https://www.geeksforgeeks.org/dsa/hill-cipher/" target="_blank" rel="noopener">GeeksforGeeks — Hill Cipher</a>.</li><li>Playfair, Rail Fence, and One-Time Pad implementations are integrated from the group members' submitted project ZIP files.</li></ul><p class="disclaimer">Educational project only. Classical ciphers such as Caesar, Playfair, Hill, and Rail Fence are not suitable for protecting modern confidential information. OTP key security and one-time use are essential.</p></section>
+</main><footer> CipherVault · Information Security Group Project</footer><script src="script.js"></script>
+</body></html>
